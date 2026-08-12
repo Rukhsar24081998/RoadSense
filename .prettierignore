@@ -1,0 +1,6 @@
+# Generated MapLibre v6 worker assets
+public/maplibre/
+
+# Large offline dataset snapshots — not hand-edited source
+data/**/*.snapshot.json
+data/**/manifest.json

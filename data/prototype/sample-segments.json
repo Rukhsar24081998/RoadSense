@@ -1,0 +1,166 @@
+{
+  "isPrototype": true,
+  "label": "Prototype / simulated road-quality fixtures — not real road conditions",
+  "qualityModelVersion": "0.2.0-prototype",
+  "defaultConfidence": 0.2,
+  "defaultTrust": 0.2,
+  "freshness": "2026-08-09T00:00:00.000Z",
+  "tessellationMeters": 500,
+  "bands": {
+    "good": { "minScore": 70, "maxScore": 100 },
+    "moderate": { "minScore": 40, "maxScore": 69 },
+    "poor": { "minScore": 0, "maxScore": 39 }
+  },
+  "patterns": [
+    {
+      "id": "corridor-mixed",
+      "label": "Mixed corridor (prototype)",
+      "observationTemplates": [
+        {
+          "id": "obs-rough-1",
+          "kind": "rough_surface",
+          "severity": "medium",
+          "summary": "Simulated moderate roughness (prototype data)",
+          "fractionFrom": 0.45,
+          "fractionTo": 0.8,
+          "trust": 0.2
+        },
+        {
+          "id": "obs-pothole-1",
+          "kind": "pothole_cluster",
+          "severity": "high",
+          "summary": "Simulated pothole cluster (prototype data)",
+          "fractionFrom": 0.8,
+          "fractionTo": 1.0,
+          "trust": 0.2
+        }
+      ],
+      "assessmentTemplates": [
+        {
+          "id": "assess-good",
+          "fractionFrom": 0.0,
+          "fractionTo": 0.45,
+          "score": 82,
+          "band": "good",
+          "observationIds": []
+        },
+        {
+          "id": "assess-moderate",
+          "fractionFrom": 0.45,
+          "fractionTo": 0.8,
+          "score": 55,
+          "band": "moderate",
+          "observationIds": ["obs-rough-1"]
+        },
+        {
+          "id": "assess-poor",
+          "fractionFrom": 0.8,
+          "fractionTo": 1.0,
+          "score": 28,
+          "band": "poor",
+          "observationIds": ["obs-pothole-1"]
+        }
+      ]
+    },
+    {
+      "id": "mostly-good",
+      "label": "Mostly smooth (prototype)",
+      "observationTemplates": [
+        {
+          "id": "obs-rough-light",
+          "kind": "rough_surface",
+          "severity": "low",
+          "summary": "Simulated light roughness near end (prototype data)",
+          "fractionFrom": 0.75,
+          "fractionTo": 0.9,
+          "trust": 0.2
+        },
+        {
+          "id": "obs-pothole-light",
+          "kind": "pothole_cluster",
+          "severity": "medium",
+          "summary": "Simulated short poor section (prototype data)",
+          "fractionFrom": 0.9,
+          "fractionTo": 1.0,
+          "trust": 0.2
+        }
+      ],
+      "assessmentTemplates": [
+        {
+          "id": "assess-good",
+          "fractionFrom": 0.0,
+          "fractionTo": 0.75,
+          "score": 86,
+          "band": "good",
+          "observationIds": []
+        },
+        {
+          "id": "assess-moderate",
+          "fractionFrom": 0.75,
+          "fractionTo": 0.9,
+          "score": 58,
+          "band": "moderate",
+          "observationIds": ["obs-rough-light"]
+        },
+        {
+          "id": "assess-poor",
+          "fractionFrom": 0.9,
+          "fractionTo": 1.0,
+          "score": 32,
+          "band": "poor",
+          "observationIds": ["obs-pothole-light"]
+        }
+      ]
+    },
+    {
+      "id": "rough-heavy",
+      "label": "Rough-heavy corridor (prototype)",
+      "observationTemplates": [
+        {
+          "id": "obs-rough-early",
+          "kind": "rough_surface",
+          "severity": "medium",
+          "summary": "Simulated early roughness (prototype data)",
+          "fractionFrom": 0.2,
+          "fractionTo": 0.55,
+          "trust": 0.2
+        },
+        {
+          "id": "obs-pothole-long",
+          "kind": "pothole_cluster",
+          "severity": "high",
+          "summary": "Simulated extended poor stretch (prototype data)",
+          "fractionFrom": 0.55,
+          "fractionTo": 1.0,
+          "trust": 0.2
+        }
+      ],
+      "assessmentTemplates": [
+        {
+          "id": "assess-good",
+          "fractionFrom": 0.0,
+          "fractionTo": 0.2,
+          "score": 78,
+          "band": "good",
+          "observationIds": []
+        },
+        {
+          "id": "assess-moderate",
+          "fractionFrom": 0.2,
+          "fractionTo": 0.55,
+          "score": 52,
+          "band": "moderate",
+          "observationIds": ["obs-rough-early"]
+        },
+        {
+          "id": "assess-poor",
+          "fractionFrom": 0.55,
+          "fractionTo": 1.0,
+          "score": 24,
+          "band": "poor",
+          "observationIds": ["obs-pothole-long"]
+        }
+      ]
+    }
+  ]
+}

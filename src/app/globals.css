@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --rs-bg: #0f1714;
+  --rs-fg: #e8f0ec;
+  --rs-muted: #9db5a8;
+  --rs-accent: #3d8f6e;
+  --rs-panel: #16221c;
+  --rs-border: #2a3b33;
+}
+
+@theme inline {
+  --color-rs-bg: var(--rs-bg);
+  --color-rs-fg: var(--rs-fg);
+  --color-rs-muted: var(--rs-muted);
+  --color-rs-accent: var(--rs-accent);
+  --color-rs-panel: var(--rs-panel);
+  --color-rs-border: var(--rs-border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--rs-bg);
+  color: var(--rs-fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* MapLibre canvas: keep light basemap visible against the dark app chrome. */
+.rs-map-container,
+.rs-map-container .maplibregl-map,
+.rs-map-container .maplibregl-canvas,
+.rs-map-container .maplibregl-canvas-container {
+  width: 100%;
+  height: 100%;
+  background-color: #f8f4f0;
+}
+
+.rs-map-container .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+.rs-map-marker {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.rs-map-marker__dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 32, 0.35);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.rs-map-marker--origin .rs-map-marker__dot {
+  background: #1f6feb;
+}
+
+.rs-map-marker--destination .rs-map-marker__dot {
+  background: #0f1720;
+}
+
+.rs-nav-puck {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  position: relative;
+}
+
+.rs-nav-puck__halo {
+  display: none;
+}
+
+.rs-nav-puck--live .rs-nav-puck__halo {
+  display: block;
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 99, 235, 0.45);
+  animation: rs-nav-puck-pulse 1.8s ease-out infinite;
+}
+
+.rs-nav-puck--live.rs-nav-puck--off-route .rs-nav-puck__halo {
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+.rs-nav-puck__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 5px rgba(37, 99, 235, 0.2),
+    0 2px 8px rgba(15, 23, 32, 0.45);
+  position: relative;
+  z-index: 1;
+}
+
+.rs-nav-puck--off-route .rs-nav-puck__dot {
+  background: #d97706;
+  box-shadow:
+    0 0 0 5px rgba(217, 119, 6, 0.26),
+    0 2px 8px rgba(15, 23, 32, 0.45);
+}
+
+@keyframes rs-nav-puck-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.rs-map-popup-root .maplibregl-popup-content {
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(22, 34, 28, 0.96);
+  color: #e8f0ec;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(42, 59, 51, 0.9);
+}
+
+.rs-map-popup-root .maplibregl-popup-close-button {
+  color: #9db5a8;
+  font-size: 16px;
+  padding: 4px 8px;
+}
+
+.rs-map-popup {
+  padding: 10px 12px 12px;
+  min-width: 200px;
+}
+
+.rs-map-popup__eyebrow {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3d8f6e;
+  font-weight: 600;
+}
+
+.rs-map-popup__title {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rs-map-popup__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.rs-map-popup__grid dt {
+  margin: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9db5a8;
+}
+
+.rs-map-popup__grid dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rs-map-popup__source {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #e8f0ec;
+}
+
+.rs-map-popup__source span {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9db5a8;
+  margin-bottom: 2px;
+}

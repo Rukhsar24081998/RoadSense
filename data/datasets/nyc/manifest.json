@@ -1,0 +1,25 @@
+{
+  "regionId": "nyc",
+  "coverageName": "New York City (demo corridor subset)",
+  "coverageBbox": [-74.03, 40.68, -73.96, 40.78],
+  "bboxOrder": "west,south,east,north",
+  "retrievedAt": "2026-08-09T09:26:02Z",
+  "sources": [
+    {
+      "id": "nyc-pavement-ratings",
+      "datasetId": "6yyb-pb25",
+      "file": "pavement-ratings.snapshot.json",
+      "role": "primary",
+      "recordCount": 193
+    },
+    {
+      "id": "nyc-311-street-condition-pothole",
+      "datasetId": "erm2-nwe9",
+      "file": "street-condition-potholes.snapshot.json",
+      "role": "secondary",
+      "recordCount": 60
+    }
+  ],
+  "licenseNotes": "NYC Open Data FAQ: no restrictions on use of Open Data; NYC.gov Terms of Use and informational disclaimer apply. Attribution: City of New York / NYC DOT / 311. Data provided as-is without warranty.",
+  "attribution": "Contains information from NYC Open Data (Street Pavement Ratings, 311 Service Requests), modified for RoadSense prototype use."
+}
